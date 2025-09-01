@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Task List{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-3">Task List</h3>
+
+    <div class="mb-3">
+    </div>
+
+    {% if tasks %}
+        <table class="table">
+            <thead class="">
+                <tr>
+                   
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Due Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.description }}</td>
+                    <td>
+                        {% if task.status == "pending" %}
+                            <span class=>Pending</span>
+                        {% elif task.status == "in_progress" %}
+                            <span class=>In Progress</span>
+                        {% elif task.status == "completed" %}
+                            <span class=>Completed</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ task.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>{{ task.datefield|date:"Y-m-d" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-muted">No tasks available.</p>
+    {% endif %}
+</div>
+{% endblock %}
